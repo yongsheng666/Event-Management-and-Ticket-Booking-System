@@ -1,0 +1,160 @@
+/* === Reset & Base === */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #ffffff; /* White background */
+    color: #2c3e50;
+    line-height: 1.6;
+}
+
+/* === Centered Box Container === */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    background-color: #f8f9fa; /* Light grey card */
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* === Page Title === */
+.page-title {
+    font-weight: 800;
+    font-size: 2.2em;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* === Labels & Bold Text === */
+.label,
+.bold-text {
+    font-weight: 700;
+    font-size: 1.1em;
+    color: #2c3e50;
+}
+
+/* === Action Links === */
+a {
+    text-decoration: none;
+}
+
+.action-link,
+.article-link,
+.edit-link,
+.publish-link {
+    font-weight: bold;
+    color: #007bff;
+    transition: color 0.3s ease;
+}
+
+.action-link:hover,
+.article-link:hover,
+.edit-link:hover,
+.publish-link:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* === Section Titles === */
+.section-title {
+    font-weight: bold;
+    color: #28a745;
+    font-size: 1.6em;
+    margin: 25px 0 10px;
+    border-bottom: 2px solid #28a745;
+    padding-bottom: 5px;
+}
+
+/* === Article List & Items === */
+.article-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.article-item {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+/* === Article Links === */
+.article-link {
+    font-size: 1.3em;
+    color: #343a40;
+}
+
+.created-at-label {
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+/* === Buttons (Edit, Publish, Delete, Logout) === */
+button,
+.delete-btn,
+.logout-btn {
+    font-weight: bold;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #c82333;
+}
+
+.logout-btn {
+    background-color: #343a40;
+    color: white;
+    display: block;
+    margin: 30px auto;
+}
+
+.logout-btn:hover {
+    background-color: #23272b;
+}
+
+/* === Input Fields (for login/register) === */
+.input-field {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 1em;
+    background-color: #ffffff;
+    color: #495057;
+    margin-bottom: 10px;
+}
+
+/* === No Articles Message === */
+.no-articles {
+    font-style: italic;
+    color: #6c757d;
+    padding: 10px;
+    background-color: #f1f3f5;
+    border-left: 4px solid #adb5bd;
+    border-radius: 4px;
+}
+
+/* === Login/Register Specific Box === */
+.login-box {
+    max-width: 400px;
+    margin: 80px auto;
+    padding: 30px 40px;
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
