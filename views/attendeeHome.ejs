@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+    <link rel="stylesheet" href="/css/style3.css"> <!-- Link to external CSS -->
+</head>
+<body>
+    <div class="container">
+        <h1>Events</h1>
+
+        <!-- Logout Button -->
+        <form action="/attendee/logout" method="POST">
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+
+        <h2>Events</h2>
+        
+        <% if (events && events.length > 0) { %>
+            <!-- Sort articles by author (username) -->
+            <% events.sort((a, b) => a.username.localeCompare(b.username)); %>
+            
+            <ul class="article-list">
+                <% events.forEach(event => { %>
+                    <li class="article-item">
+                        <a href="/attendee/event/<%= event.id %>" class="event-link"><%= event.title %></a><br>
+                        <span class="organiser-name">Organiser: <%= event.username %></span><br>
+                        <span class="event_date">Event Date: <%= event.event_date %></span><br>
+                        <span class="last-modified">Last Modified: <%= event.last_modified %></span>
+                    </li>
+                <% }) %>
+            </ul>
+        <% } else { %>
+            <p>No events available.</p>
+        <% } %>
+    </div>
+</body>
+</html>

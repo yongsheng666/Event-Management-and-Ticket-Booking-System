@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= settings.organiserName %> - Organiser Home</title>
+    <link rel="stylesheet" href="/css/style2.css"> <!-- Link to the external CSS file -->
+</head>
+<body>
+    <div class="container"> <!-- Container for center alignment -->
+        <header>
+            <h1>Welcome to  <%= settings.eventdesc %> </h1>
+            <p>Organiser: <%= settings.organiserName %></p>
+            <nav>
+                <a href="/organiser/settings">Settings</a> | 
+                <a href="/organiser/create">Create New Draft</a> | 
+                <form action="/organiser/logout" method="POST" style="display:inline;">
+                    <button type="submit">Logout</button>
+                </form>
+            </nav>
+        </header>
+
+        <section>
+            <h2>Published Events</h2>
+            <% if (publishedEvents.length === 0) { %>
+                <p>No published events yet. Start creating!</p>
+            <% } else { %>
+                <ul>
+                    <% publishedEvents.forEach(event => { %>
+                        <li>
+                            <a href="/attendee/event/<%= event.id %>"><%= event.title %></a>
+                            <br>
+                            <span class="created-at"><strong>Created:</strong> <%= new Date(event.created_at).toLocaleDateString() %> | 
+                            <strong>Published date:</strong> <%= new Date(event.published_at).toLocaleDateString() %></span>
+                            <br>
+                            <form action="/organiser/delete/<%= event.id %>" method="POST" style="display:inline;">
+                                <button type="submit" onclick="return confirm('Are you sure you want to delete this event?')">Delete</button>
+                            </form>
+                             <form action="/organiser/bookings/<%= event.id %>" method="GET" style="display:inline;">
+                                <button type="submit" >Bookings</button>
+                            </form>
+
+                        </li>
+                    <% }) %>
+                </ul>
+            <% } %>
+        </section>
+
+        <section>
+            <h2>Draft Events</h2>
+            <% if (draftEvents.length === 0) { %>
+                <p>No draft events. Create a new one!</p>
+            <% } else { %>
+                <ul>
+                    <% draftEvents.forEach(event => { %>
+                        <li>
+                            <a href="/organiser/edit/<%= event.id %>"><%= event.title %></a>
+                            <br>
+                            <span class="created-at"><strong>Created:</strong> <%= new Date(event.created_at).toLocaleDateString() %> | 
+                            <strong>Last Modified:</strong> <%= new Date(event.last_modified).toLocaleDateString() %></span>
+                            <form action="/organiser/publish/<%= event.id %>" method="POST" style="display:inline;">
+                                <button type="submit">Publish</button>
+                            </form>
+                            <form action="/organiser/delete/<%= event.id %>" method="POST" style="display:inline;">
+                                <button type="submit" onclick="return confirm('Are you sure you want to delete this article?')">Delete</button>
+                            </form>
+                        </li>
+                    <% }) %>
+                </ul>
+            <% } %>
+        </section>
+    </div> <!-- End of container -->
+</body>
+</html>

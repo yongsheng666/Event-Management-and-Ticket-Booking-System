@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= event ? 'Edit Event' : 'Create Event' %></title>
+    <link rel="stylesheet" href="/css/style6.css"> <!-- Link to external CSS -->
+</head>
+<body>
+
+<!-- Main Content Container -->
+<div class="container">
+    <h1><%= event ? 'Edit' : 'Create' %> Event</h1>
+
+    <!-- Event Form -->
+    <form method="POST" action="<%= event ? '/organiser/edit/' + event.id : '/organiser/create' %>">
+        <div>
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" value="<%= event ? event.title : '' %>" required>
+        </div>
+
+        <div>
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="5" required><%= event ? event.description : '' %></textarea>
+        </div>
+
+        <!-- Full Price Input -->
+        <div>
+            <label for="FullPrice">Full Price</label>
+            <input type="number" name="FullPrice" placeholder="Full Price" min="0" value="<%= event ? event.FullPrice : '' %>" required>
+        </div>
+
+        <!-- Full Amount Input -->
+        <div>
+            <label for="FullAmount">Full Amount</label>
+            <input type="number" name="FullAmount" placeholder="Full Amount" min="0" value="<%= event ? event.FullAmount : '' %>" required>
+        </div>
+
+        <!-- Concession Price Input -->
+        <div>
+            <label for="ConcessionPrice">Concession Price</label>
+            <input type="number" name="ConcessionPrice" placeholder="Concession Price" min="0" value="<%= event ? event.ConcessionPrice : '' %>" required>
+        </div>
+
+        <!-- Concession Amount Input -->
+        <div>
+            <label for="ConcessionAmount">Concession Amount</label>
+            <input type="number" name="ConcessionAmount" placeholder="Concession Amount" min="0" value="<%= event ? event.ConcessionAmount : '' %>" required>
+        </div>
+
+        <!-- Event Date Input -->
+        <div>
+            <label for="event_date">Event Date</label>
+            <input type="date" name="event_date" value="<%= event ? event.event_date.substring(0, 10) : '' %>">
+        </div>
+
+        <div>
+            <button type="submit"><%= event ? 'Update' : 'Create' %> Event</button>
+        </div>
+    </form>
+
+    <!-- Back to Home Link -->
+    <a href="/organiser/home">Back to Home</a>
+</div>
+
+</body>
+</html>

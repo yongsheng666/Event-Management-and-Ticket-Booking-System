@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= event.title %> - Blog</title>
+    <link rel="stylesheet" href="/css/style4.css" />
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Heading to indicate Event read page -->
+    <h1>Event Info</h1>
+
+    <!-- Event Title -->
+    <h2><%= event.title %></h2>
+
+    <!-- Event Info -->
+    <p><strong>Published on: </strong> <%= new Date(event.last_modified).toLocaleDateString() %></p>
+
+    <!-- Article Content -->
+     <article>
+        <p><strong>Event description: </strong><%= event.description %></p>
+        <p><strong>Event date: </strong><%= event.event_date %></p>
+        <p><strong>Full price: </strong><%= event.FullPrice %></p>
+        <p><strong>Full price tickets left: </strong><%= event.FullAmount %></p>
+        <p><strong>Concession price: </strong><%= event.ConcessionPrice %></p>
+        <p><strong>Concession price tickets left: </strong><%= event.ConcessionAmount %></p>
+    </article>
+
+    <% if (event.FullAmount === 0 && event.ConcessionAmount === 0) { %>
+    <p style="color: red; font-weight: bold;">Tickets are sold out. Booking is no longer available.</p>
+<% } else { %>
+
+    <!-- Booking Form -->
+    <h3>Book Your Tickets</h3>
+
+    <form method="POST" action="/attendee/book/<%= event.id %>">
+        <div>
+            <label for="attendee_name">Your Name</label>
+            <input type="text" name="attendee_name" placeholder="Your Name" required>
+        </div>
+
+        <div>
+            <label for="full_tickets">Number of Full Price Tickets</label>
+            <input type="number" name="full_tickets" min="0" max="<%= event.FullAmount %>" value="0" required>
+        </div>
+
+        <div>
+            <label for="concession_tickets">Number of Concession Tickets</label>
+            <input type="number" name="concession_tickets" min="0" max="<%= event.ConcessionAmount %>" value="0" required>
+        </div>
+
+        <div>
+            <button type="submit">Book Tickets</button>
+        </div>
+    </form>
+    <% } %>
+
+
+
+    <!-- Back Button -->
+    <a class="back-link" href="<%= organiserLoggedIn ? '/organiser/home' : '/attendee/home' %>">
+        <%= organiserLoggedIn ? 'Back to Organiser Page' : 'Back to Attendee Page' %>
+    </a>
+
+</div>
+
+</body>
+</html>
+

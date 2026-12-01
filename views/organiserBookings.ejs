@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bookings for <%= event.title %></title>
+    <link rel="stylesheet" href="/css/style6.css">
+</head>
+<body>
+<div class="container">
+    <h1>Bookings for "<%= event.title %>"</h1>
+    <p><strong>Event Date:</strong> <%= event.event_date %></p>
+
+    <% if (bookings.length === 0) { %>
+        <p>No bookings have been made for this event.</p>
+    <% } else { %>
+        <table>
+            <thead>
+                <tr>
+                    <th>User Name</th>
+                    <th>Full Tickets</th>
+                    <th>Concession Tickets</th>
+                    <th>Booking Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% bookings.forEach(booking => { %>
+                    <tr>
+                        <td><%= booking.user_name %></td>
+                        <td><%= booking.FullAmount %></td>
+                        <td><%= booking.ConcessionAmount %></td>
+                        <td><%= new Date(booking.booking_date).toLocaleString() %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } %>
+
+    <a href="/organiser/home">Back to Home</a>
+</div>
+</body>
+</html>

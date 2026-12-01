@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organiser Registration</title>
+    <link rel="stylesheet" href="/css/style8.css"> <!-- Link to external CSS -->
+</head>
+<body>
+
+<!-- Main container for registration form -->
+<div class="container">
+    <h1>Organiser Registration</h1>
+    
+    <!-- Registration Form -->
+    <form method="POST" action="/organiser/register">
+        <input type="text" name="username" placeholder="Username" required><br><br>
+        <input type="password" name="password" placeholder="Password" required><br><br>
+        <button type="submit">Register</button>
+    </form>
+
+    <!-- Link to login page -->
+    <a href="/organiser/login">Already have an account? Login here</a>
+</div>
+
+</body>
+</html>

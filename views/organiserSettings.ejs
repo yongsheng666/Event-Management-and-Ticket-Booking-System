@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organiser Settings</title>
+    <link rel="stylesheet" href="/css/style7.css"> <!-- Link to external CSS -->
+</head>
+<body>
+
+<!-- Main Content Container -->
+<div class="container">
+    <h1>Organiser Settings</h1>
+
+    <!-- Settings Form -->
+    <form action="/organiser/settings" method="POST" onsubmit="return validateForm()">
+
+        <label for="organiserName">Organiser Name:</label>
+        <input type="text" id="organiserName" name="organiserName" value="<%= settings.organiserName %>" required>
+
+        <label for="organiserDesc">Organiser Description:</label>
+        <input type="text" id="organiserDesc" name="organiserDesc" value="<%= settings.eventdesc %>" required>
+
+        
+
+        <button type="submit">Save Settings</button>
+    </form>
+
+    <a href="/organiser/home">Back to Home</a>
+</div>
+
+<!-- Validation Script -->
+<script>
+    function validateForm() {
+        const organiserDesc = document.getElementById('organiserDesc').value.trim();
+        const organiserName = document.getElementById('organiserName').value.trim();
+
+        if (!organiserDesc || !organiserName) {
+            alert("Please fill out both fields.");
+            return false;
+        }
+        return true;
+    }
+</script>
+
+</body>
+</html>
